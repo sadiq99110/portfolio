@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/jetbrains-mono";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/archivo/standard.css";
 import "./globals.css";
 import { profile } from "./data";
 
@@ -13,6 +12,8 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+export const viewport: Viewport = { themeColor: "#0d080c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

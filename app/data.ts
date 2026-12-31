@@ -25,12 +25,58 @@ export const stats = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Mobile", items: ["React Native", "Flutter", "Kotlin", "Java", "Redux", "Redux Toolkit", "GetX", "Room", "Retrofit"] },
+  {
+    group: "Mobile",
+    items: ["React Native", "Flutter", "Kotlin", "Java", "Redux", "Redux Toolkit", "GetX", "Room", "Retrofit"],
+  },
   { group: "Web", items: ["Next.js", "React.js", "TypeScript", "JavaScript", "HTML", "CSS / SCSS", "Tailwind CSS"] },
   { group: "Back end", items: ["Node.js", "NestJS", "REST APIs", "Microservices", "RabbitMQ", "Webhooks", "PHP"] },
-  { group: "Data & Cloud", items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "SQLite", "Docker", "Azure", "GCP", "Python", "Power BI"] },
-  { group: "Integrations", items: ["Salesforce", "Zoho Creator", "Payment gateways", "Google & Apple Wallet", "Dialogflow", "Deep linking", "Push notifications"] },
+  {
+    group: "Data & Cloud",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "SQLite", "Docker", "Azure", "GCP", "Python", "Power BI"],
+  },
+  {
+    group: "Integrations",
+    items: [
+      "Salesforce",
+      "Zoho Creator",
+      "Payment gateways",
+      "Google & Apple Wallet",
+      "Dialogflow",
+      "Deep linking",
+      "Push notifications",
+    ],
+  },
 ];
+
+// The five phone layers in the exploded view, front to back. Keep exactly five, in this order.
+export const layers = [
+  {
+    name: "Glass",
+    text: "The part people touch: responsive web interfaces and reusable component libraries.",
+    groups: ["Web"],
+  },
+  {
+    name: "App",
+    text: "Cross-platform and native apps, with deep linking, SSL pinning and push notifications.",
+    groups: ["Mobile"],
+  },
+  {
+    name: "Services",
+    text: "NestJS microservices that talk through RabbitMQ, wired to CRMs, payment gateways and wallets.",
+    groups: ["Back end", "Integrations"],
+  },
+  {
+    name: "Data",
+    text: "Relational, document and on-device storage, with a master’s in data science behind it.",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite", "Firebase", "Python", "Power BI"],
+  },
+  {
+    name: "Delivery",
+    text: "Containers, cloud deployments, and the builds, signing and release cycles that get apps into the stores.",
+    items: ["Docker", "Azure", "GCP", "Firebase", "App Store", "Google Play"],
+  },
+] as { name: string; text: string; groups?: string[]; items?: string[] }[];
 
 export const experience = [
   {
@@ -67,6 +113,9 @@ export type Project = {
   links?: { label: string; href: string }[];
 };
 
+// Shown on the phone, in this order. Each has a drawn screen in lib/studio.ts, so keep these four.
+export const featured = ["OneID Platform", "Hey Smarty", "Islamic Library", "AI PhotoBooth"];
+
 export const projects: Project[] = [
   {
     name: "OneID Platform",
@@ -86,8 +135,7 @@ export const projects: Project[] = [
     name: "CheckTheReviews",
     kind: "iOS & Android app",
     stack: ["Mobile", "Reviews"],
-    description:
-      "Helps businesses win more customers by collecting, managing and growing their customer reviews.",
+    description: "Helps businesses win more customers by collecting, managing and growing their customer reviews.",
     links: [
       { label: "App Store", href: "https://apps.apple.com/us/app/checkthereviews/id1458500788" },
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=reviews.seethepro.com" },
@@ -132,7 +180,9 @@ export const projects: Project[] = [
     kind: "Android app",
     stack: ["Kotlin", "SQLite", "Android XML"],
     description: "Runs multiple concurrent or sequential timer groups with voice commands and notifications.",
-    links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.bit14.multicountdowntimer" }],
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.bit14.multicountdowntimer" },
+    ],
   },
   {
     name: "TeeSquare",

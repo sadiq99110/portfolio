@@ -1,173 +1,119 @@
-import { profile, stats, skills, experience, projects, education, training } from "./data";
+import { profile, stats, skills, layers, experience, projects, featured, education, training } from "./data";
+import type { Project } from "./data";
 import Nav from "../components/Nav";
-import Reveal from "../components/Reveal";
-import HeroScene from "../components/HeroScene";
+import Studio from "../components/Studio";
 
+const onPhone = featured.map((name) => projects.find((p) => p.name === name)!);
+const more = projects.filter((p) => !featured.includes(p.name));
+
+// data-k numbers the camera shots. See lib/studio.ts before changing them.
 export default function Home() {
   return (
     <>
+      <Studio />
       <Nav />
       <main>
-        {/* Hero */}
-        <section className="hero" id="top">
-          <HeroScene />
-          <div className="container">
-            <h1>
-              {profile.name.split(" ").slice(0, 2).join(" ")}
-              <br />
-              <span className="accent">{profile.name.split(" ").slice(2).join(" ")}</span>
-            </h1>
-            
-            <p className="role mono">{profile.title}</p>
-            <p className="lead">{profile.summary}</p>
-            <div className="actions">
-              <a className="btn primary" href="#projects">View my work</a>
-              <a className="btn" href={`mailto:${profile.email}`}>Get in touch</a>
-              <a className="btn ghost" href={profile.resumeUrl} download>Download resume</a>
-            </div>
-            <ul className="stats">
+        <section id="top" className="pad" data-k={0}>
+          <h1>{profile.name}</h1>
+          <b>{profile.title}</b>
+          <p>I build and ship mobile apps, the web front ends beside them and the services behind them. Based in {profile.location}.</p>
+          <div className="links">
+            <a href="#projects">View my work</a>
+            <a href={profile.resumeUrl} download>Download resume</a>
+          </div>
+        </section>
+
+        <section id="skills" className="cap pad" data-k={1}>
+          <h2>Taken apart, layer by layer</h2>
+          <p>A finished app is a stack of parts most people never see. These five are the ones I work on.</p>
+        </section>
+        {layers.map((l, i) => (
+          <section key={l.name} className="cap pad" data-k={2 + i}>
+            <h2>{l.name}</h2>
+            <p>{l.text}</p>
+            <p className="use">
+              {(l.items ?? skills.filter((g) => l.groups?.includes(g.group)).flatMap((g) => g.items)).join(", ")}
+            </p>
+          </section>
+        ))}
+
+        {onPhone.map((p, i) => (
+          <section key={p.name} id={i === 0 ? "projects" : undefined} className="cap pad" data-k={7 + i}>
+            <h2>{p.name}</h2>
+            <p>{p.description}</p>
+            <p className="use">{p.stack.join(", ")}</p>
+            <StoreLinks project={p} />
+            {i === 0 && <small>Phone screens here are illustrations, not app captures.</small>}
+          </section>
+        ))}
+
+        <div className="solid pad" id="solid">
+          <h2>More projects</h2>
+          <ul id="more">
+            {more.map((p) => (
+              <li key={p.name}>
+                <h3>{p.name}</h3>
+                <div>
+                  <p>
+                    {p.description}
+                    <b>{p.kind}: {p.stack.join(", ")}</b>
+                  </p>
+                  <StoreLinks project={p} />
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <section id="experience">
+            <h2>Experience</h2>
+            <ul id="stats">
               {stats.map((s) => (
-                <li key={s.label}>
-                  <strong>{s.value}</strong>
-                  <span>{s.label}</span>
-                </li>
+                <li key={s.label}><b>{s.value}</b><span>{s.label}</span></li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* Skills */}
-        <section id="skills" className="section">
-          <div className="container">
-            <SectionTitle index="01" title="Skills" />
-            <div className="skills">
-              {skills.map((g) => (
-                <Reveal key={g.group} className="skill-group">
-                  <h3 className="mono">{g.group}</h3>
-                  <ul className="chips">
-                    {g.items.map((i) => (
-                      <li key={i}>{i}</li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ))}
+            {experience.map((job) => (
+              <div className="job" key={job.company}>
+                <div>
+                  <h3>{job.role}</h3>
+                  <p>{job.company}<br />{job.period}</p>
+                </div>
+                <ul>{job.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            ))}
+            <div className="job">
+              <h3>Education</h3>
+              <ul>{education.map((e) => <li key={e.degree}>{e.degree}<br /><span>{e.school}, {e.period}</span></li>)}</ul>
             </div>
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section id="experience" className="section">
-          <div className="container">
-            <SectionTitle index="02" title="Experience" />
-            <ol className="timeline">
-              {experience.map((job) => (
-                <Reveal as="li" key={job.company} className="job">
-                  <div className="job-head">
-                    <h3>
-                      {job.role} <span className="at">@ {job.company}</span>
-                    </h3>
-                    <span className="period mono">{job.period}</span>
-                  </div>
-                  <ul>
-                    {job.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="section">
-          <div className="container">
-            <SectionTitle index="03" title="Projects" />
-            <div className="projects">
-              {projects.map((p, i) => (
-                <Reveal key={p.name} className={`card${i < 2 ? " featured" : ""}`}>
-                  <p className="kind mono">{p.kind}</p>
-                  <h3>{p.name}</h3>
-                  <p>{p.description}</p>
-                  <ul className="tags mono">
-                    {p.stack.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  {p.links && (
-                    <div className="store-links">
-                      {p.links.map((l) => (
-                        <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
-                          {l.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </Reveal>
-              ))}
+            <div className="job">
+              <h3>Courses and training</h3>
+              <ul>{training.map((t) => <li key={t.course}>{t.course}<br /><span>{t.provider}</span></li>)}</ul>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
-        {/* Education */}
-        <section id="education" className="section">
-          <div className="container">
-            <SectionTitle index="04" title="Education & Training" />
-            <div className="edu">
-              {education.map((e) => (
-                <Reveal key={e.degree} className="edu-item">
-                  <span className="period mono">{e.period}</span>
-                  <h3>{e.degree}</h3>
-                  <p>{e.school}</p>
-                </Reveal>
-              ))}
-            </div>
-            <h3 className="sub-title mono">Courses & training</h3>
-            <ul className="training">
-              {training.map((t) => (
-                <Reveal as="li" key={t.course}>
-                  <strong>{t.course}</strong>
-                  <span>{t.provider}</span>
-                </Reveal>
-              ))}
-            </ul>
+        <section id="contact" className="pad" data-k={11}>
+          <h2>Say hello</h2>
+          <a className="big" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a className="big" href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+          <div>
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={profile.links.medium} target="_blank" rel="noreferrer">Medium</a>
           </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="section contact">
-          <div className="container">
-            <SectionTitle index="05" title="Contact" />
-            <h2 className="cta">
-              Have a project in mind?
-              <br />
-              <a href={`mailto:${profile.email}`} className="accent">Let&apos;s build it.</a>
-            </h2>
-            <ul className="contact-links mono">
-              <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-              <li><a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a></li>
-              <li><a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
-              <li><a href={profile.links.github} target="_blank" rel="noreferrer">GitHub ↗</a></li>
-              <li><a href={profile.links.medium} target="_blank" rel="noreferrer">Medium ↗</a></li>
-            </ul>
-          </div>
+          <p>© {new Date().getFullYear()} {profile.name}, {profile.location}</p>
         </section>
       </main>
-      <footer className="footer mono">
-        <div className="container">
-          © {new Date().getFullYear()} {profile.name} · {profile.location}
-        </div>
-      </footer>
     </>
   );
 }
 
-function SectionTitle({ index, title }: { index: string; title: string }) {
+function StoreLinks({ project }: { project: Project }) {
+  if (!project.links) return null;
   return (
-    <div className="section-title">
-      <span className="mono">{index}</span>
-      <h2>{title}</h2>
-      <span className="rule" />
+    <div className="links">
+      {project.links.map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+      ))}
     </div>
   );
 }
