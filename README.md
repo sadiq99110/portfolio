@@ -16,6 +16,8 @@ Open http://localhost:3000.
 - All text (profile, skills, experience, projects, education) lives in `app/data.ts`.
 - The "Download resume" button serves `public/resume.pdf` — replace that file to update it.
 - Styles are in `app/globals.css`.
+- The 3D scene (phone, lettering, lighting, camera shots) is in `lib/studio.ts`. Each `data-k` section in `app/page.tsx` is one camera shot.
+- The four projects shown on the phone are listed in `featured` in `app/data.ts`; their drawn screens are in `lib/studio.ts`.
 
 ## How deployment (CI/CD) works
 
