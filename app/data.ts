@@ -1,5 +1,8 @@
 // All site content lives here. Edit this file to update the portfolio.
 
+// The public address of the site, used in the link previews. Change it if you add a custom domain.
+export const siteUrl = "https://sadiq99110.github.io/portfolio/";
+
 export const profile = {
   name: "Syed Sadiq Hussain",
   title: "Full-Stack & Mobile Software Engineer",

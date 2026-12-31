@@ -1,11 +1,10 @@
-/* One low-key palette: plum-black ground, rose-white key light, wine rim. */
-/* One low-key palette in both themes: plum-black ground, rose-white key light, wine rim */
+/* One low-key palette in both themes: petrol ground, ice key light, teal rim, apricot accent */
 :root {
-  --bg: #0d080c;
-  --ink: #f6e9e6;
-  --soft: #c3aeb1;
-  --line: #3a2630;
-  --rose: #ff9fb0;
+  --bg: #051416;
+  --ink: #e9f6f3;
+  --soft: #b3cfcd;
+  --line: #d8fff626;
+  --accent: #ffb08a;
 }
 * {
   box-sizing: border-box;
@@ -50,10 +49,10 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover {
-  color: var(--rose);
+  color: var(--accent);
 }
 :focus-visible {
-  outline: 2px solid var(--rose);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 .pad {
@@ -65,6 +64,30 @@ a:hover {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+/* Frosted glass: the 3D scene shows through, softened, with a lit top edge */
+.glass {
+  background: linear-gradient(150deg, #d8fff624, #d8fff60a 45%, #ffb08a12), #06191c80;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid #d8fff630;
+  border-top-color: #d8fff66b;
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    0 24px 60px #0007;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: #082226f2;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #082226;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -87,26 +110,24 @@ a:hover {
 .live #gl {
   opacity: 1;
 }
-#scrim {
-  position: fixed;
-  inset: 0;
-  height: 100lvh;
-  pointer-events: none;
-  background: linear-gradient(to top, var(--bg) 14%, #0d080ccc 32%, transparent 56%);
-}
-main,
-header {
+main {
   position: relative;
 }
 header {
-  position: absolute;
-  inset: 0 0 auto;
+  position: fixed;
+  top: 12px;
+  left: max(5vw, 20px);
+  right: max(5vw, 20px);
   z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 68px;
+  min-height: 50px;
+  padding-inline: 20px;
   font-size: 15px;
+}
+header.glass {
+  border-radius: 25px;
 }
 header a {
   text-decoration: none;
@@ -128,8 +149,16 @@ header nav {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-block: 90px 34px;
+  padding-block: 90px 20px;
   gap: 14px;
+}
+#top .glass,
+.cap .glass {
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px;
+  width: 100%;
+  max-width: 560px;
 }
 #top h1 {
   font-size: clamp(64px, 17vw, 190px);
@@ -154,12 +183,8 @@ header nav {
   color: var(--soft);
 }
 @media (min-width: 900px) {
-  #scrim {
-    background: linear-gradient(to right, var(--bg) 6%, #0d080cb8 30%, transparent 52%);
-    opacity: var(--s, 0);
-  }
   #top {
-    padding-bottom: 48px;
+    padding-bottom: 40px;
   }
 }
 
@@ -190,7 +215,13 @@ header nav {
 /* Portrait: caption sits in the lower third when its shot is centred. Wide: vertically centred at left. */
 @media (max-width: 899px) {
   .cap {
-    padding-bottom: calc(12.5svh + 30px);
+    padding-bottom: calc(12.5svh + 20px);
+  }
+  .cap .glass {
+    gap: 8px;
+  }
+  .cap h2 {
+    font-size: 34px;
   }
 }
 @media (min-width: 900px) {
@@ -198,24 +229,23 @@ header nav {
     justify-content: center;
     padding-bottom: 0;
   }
-  .cap > * {
-    max-width: min(36vw, 440px);
+  .cap .glass {
+    max-width: min(38vw, 470px);
+    padding: 32px;
+    gap: 14px;
   }
 }
 
 .solid {
-  background: var(--bg);
-  padding-block: clamp(64px, 9vw, 120px);
+  padding-block: 24px;
   position: relative;
-  margin-top: 30svh;
+  display: grid;
+  gap: 24px;
 }
-.solid::before {
-  content: "";
-  position: absolute;
-  inset: -30svh 0 100%;
-  height: 30svh;
-  background: linear-gradient(to top, var(--bg), transparent);
-  pointer-events: none;
+.solid > .glass {
+  width: 100%;
+  padding: clamp(24px, 4vw, 56px);
+  background: linear-gradient(170deg, #d8fff61c, #d8fff608 30%), #06191ca6;
 }
 .solid > * {
   max-width: 1240px;
@@ -227,7 +257,7 @@ header nav {
 #more {
   list-style: none;
   padding: 0;
-  margin-block: 0 clamp(72px, 10vw, 130px);
+  margin: 0;
 }
 #more li {
   display: grid;
@@ -271,7 +301,7 @@ header nav {
   max-width: 36em;
 }
 .job li::marker {
-  color: var(--rose);
+  color: var(--accent);
 }
 @media (max-width: 700px) {
   #more li,
@@ -290,22 +320,18 @@ header nav {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-bottom: 34px;
+  padding-bottom: 20px;
   gap: 4px;
   position: relative;
 }
-#contact::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 34svh;
-  background: linear-gradient(var(--bg), transparent);
-}
-#contact > * {
-  position: relative;
+#contact .glass {
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 560px;
 }
 #contact .big {
-  font-size: clamp(25px, 4vw, 46px);
+  display: block;
+  font-size: clamp(25px, 3.6vw, 42px);
   font-stretch: 75%;
   font-weight: 700;
   line-height: 1.2;
@@ -313,13 +339,13 @@ header nav {
   padding-block: 6px;
   width: fit-content;
 }
-#contact div {
+#contact .row {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 26px;
   margin-top: 10px;
 }
-#contact div a {
+#contact .row a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -344,7 +370,7 @@ header nav {
   padding: 0;
   margin-block: 0 48px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
   gap: 20px 32px;
 }
 #stats b {

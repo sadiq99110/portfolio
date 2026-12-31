@@ -23,10 +23,5 @@ export default function Studio() {
     };
   }, []);
 
-  return (
-    <>
-      <canvas id="gl" ref={canvas} aria-hidden="true" />
-      <div id="scrim" />
-    </>
-  );
+  return <canvas id="gl" ref={canvas} aria-hidden="true" />;
 }

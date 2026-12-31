@@ -16,6 +16,8 @@ Open http://localhost:3000.
 - All text (profile, skills, experience, projects, education) lives in `app/data.ts`.
 - The "Download resume" button serves `public/resume.pdf` — replace that file to update it.
 - Styles are in `app/globals.css`.
+- Link preview: tags are in `app/layout.tsx`, the image is `public/og.jpg` (1200 x 630), and the site address is `siteUrl` in `app/data.ts`.
+- Favicons: `app/favicon.ico`, `app/icon1.svg`, `app/icon2.png` and `app/apple-icon.png`.
 - The 3D scene (phone, lettering, lighting, camera shots) is in `lib/studio.ts`. Each `data-k` section in `app/page.tsx` is one camera shot.
 - The four projects shown on the phone are listed in `featured` in `app/data.ts`; their drawn screens are in `lib/studio.ts`.
 
