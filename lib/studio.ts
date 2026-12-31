@@ -32,11 +32,11 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
   const S = new T.Scene(),
     cam = new T.PerspectiveCamera(30, 1, 0.5, 80);
   const C = (h) => new T.Color(h);
-  const ground = C("#0d080c");
+  const ground = C("#051416");
   S.background = ground;
   S.fog = new T.Fog(ground, 24, 48);
 
-  /* ---------- light: one key, one wine rim, almost no fill ---------- */
+  /* ---------- light: one key, one teal rim, almost no fill ---------- */
   const spot = (c: string, i: number, p: [number, number, number], a: number, sh = false) => {
     const l = new T.SpotLight(C(c), i * Math.PI, 0, a, 1, 0);
     l.position.set(...p);
@@ -51,10 +51,13 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     S.add(l, l.target);
     return l;
   };
-  const key = spot("#ffe4d8", 2.6, [-7, 9, 11], 0.5, true),
-    rim = spot("#e0305f", 7, [9, 4, -9], 0.6),
-    back = spot("#ffe4d8", 0, [2, 8, -15], 0.75);
-  S.add(new T.AmbientLight(C("#5a3a48"), 0.22 * Math.PI));
+  const key = spot("#e4fbf5", 2.6, [-7, 9, 11], 0.5, true),
+    rim = spot("#16c7bd", 7, [9, 4, -9], 0.6),
+    back = spot("#e4fbf5", 0, [2, 8, -15], 0.75);
+  const glow = [spot("#ff8a52", 2.6, [8, -7, 3], 0.42), spot("#12b8b0", 2.2, [-10, -5, 2], 0.5)];
+  glow[0].target.position.set(4, -4, -7);
+  glow[1].target.position.set(-5, -3, -7);
+  S.add(new T.AmbientLight(C("#2f565c"), 0.22 * Math.PI));
   let env;
   {
     // softboxes, seen only in reflections
@@ -68,16 +71,16 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
         m.lookAt(0, 0, 0);
         E.add(m);
       };
-    b("#ffe9e0", 9, 2, 9, [-8, 3, 5]);
-    b("#e0305f", 6, 1.4, 9, [8, 1, -5]);
-    b("#ffe9e0", 3, 8, 1, [0, 9, -2]);
-    b("#ffe9e0", 4, 1.5, 7, [6, 2, -9]);
+    b("#e6fffa", 9, 2, 9, [-8, 3, 5]);
+    b("#16c7bd", 6, 1.4, 9, [8, 1, -5]);
+    b("#e6fffa", 3, 8, 1, [0, 9, -2]);
+    b("#e6fffa", 4, 1.5, 7, [6, 2, -9]);
     const g = new T.PMREMGenerator(R);
     env = g.fromScene(E, 0.02).texture;
   }
   const wall = new T.Mesh(
     new T.PlaneGeometry(90, 60),
-    new T.MeshStandardMaterial({ color: C("#35202a"), roughness: 0.95 }),
+    new T.MeshStandardMaterial({ color: C("#1b3d43"), roughness: 0.95, transparent: true }),
   );
   wall.position.z = -7;
   wall.receiveShadow = true;
@@ -153,7 +156,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     X: number,
     Y: number,
     z: number,
-    f = "#f6e9e6",
+    f = "#e9f6f3",
     w = 700,
     a: CanvasTextAlign = "left",
   ) => {
@@ -231,7 +234,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     g.userData.w = x / 1000;
     return g;
   };
-  const typeM = mat("#f3dfda", 0.55, 0, { envMapIntensity: 0.25 });
+  const typeM = mat("#e3f4ef", 0.55, 0, { envMapIntensity: 0.25 });
   const lines = { a: ["Syed", "Sadiq", "Hussain"], b: ["Syed Sadiq", "Hussain"], c: ["Say", "hello"] };
   const block = (a) => {
     const g = new T.Group();
@@ -254,10 +257,10 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     H = 1340,
     scr = (fn) =>
       paint(W, H, (x) => {
-        x.fillStyle = "#160d13";
+        x.fillStyle = "#071b1e";
         x.fillRect(0, 0, W, H);
-        txt(x, "9:41", 54, 70, 30, "#f6e9e6", 600);
-        box(x, W - 110, 48, 56, 24, 8, "#f6e9e6");
+        txt(x, "9:41", 54, 70, 30, "#e9f6f3", 600);
+        box(x, W - 110, 48, 56, 24, 8, "#e9f6f3");
         fn(x);
       });
   const person = (x, cx, cy, r, a, b) => {
@@ -298,9 +301,9 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
           264,
           246,
           34,
-          ["#f0d5cf", "#a3284f", "#5b2038", "#ff9fb0", "#c9566f", "#3b2230", "#7c1f3d", "#e7b8b0"][i],
+          ["#d8efe9", "#0e8a88", "#0c4a52", "#ffb08a", "#e8784f", "#123338", "#0b646a", "#b4dcd5"][i],
         );
-        txt(x, n, X + 24, Y + 214, 33, [0, 3, 7].includes(i) ? "#2a0f1b" : "#fbeeea", 650);
+        txt(x, n, X + 24, Y + 214, 33, [0, 3, 7].includes(i) ? "#052024" : "#effaf7", 650);
         x.fillStyle = "#ffffff30";
         x.beginPath();
         x.arc(X + 200, Y + 64, ((i % 3) + 2) * 13, 0, 7);
@@ -309,28 +312,28 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     }),
     scr((x) => {
       txt(x, "Member", 48, 190, 70);
-      box(x, 40, 240, 560, 350, 36, "#f0d5cf");
-      person(x, 150, 370, 74, "#a3284f", "#f7dcd5");
-      txt(x, "Sample member", 250, 350, 38, "#2a0f1b");
-      txt(x, "ID 0000 0000", 250, 402, 30, "#6d3a4c", 500);
+      box(x, 40, 240, 560, 350, 36, "#d8efe9");
+      person(x, 150, 370, 74, "#0e8a88", "#ffd9c4");
+      txt(x, "Sample member", 250, 350, 38, "#052024");
+      txt(x, "ID 0000 0000", 250, 402, 30, "#2f6266", 500);
       for (let i = 0; i < 46; i++) {
-        x.fillStyle = "#2a0f1b";
+        x.fillStyle = "#052024";
         x.fillRect(80 + i * 10.5, 490, ((i * 7) % 5) + 2, 64);
       }
       txt(x, "Directory", 48, 690, 42);
       ["Bakery", "Clinic", "Bookshop", "Tailor"].forEach((n, i) => {
         const Y = 730 + i * 138;
-        box(x, 40, Y, 560, 120, 26, "#2b1722");
-        box(x, 62, Y + 22, 76, 76, 20, ["#ff9fb0", "#a3284f", "#f0d5cf", "#7c1f3d"][i]);
-        txt(x, n, 166, Y + 56, 34, "#f6e9e6", 650);
-        txt(x, (i * 3 + 4) / 10 + " km away", 166, Y + 94, 26, "#c3aeb1", 400);
+        box(x, 40, Y, 560, 120, 26, "#0d2b30");
+        box(x, 62, Y + 22, 76, 76, 20, ["#ffb08a", "#0e8a88", "#d8efe9", "#0b646a"][i]);
+        txt(x, n, 166, Y + 56, 34, "#e9f6f3", 650);
+        txt(x, (i * 3 + 4) / 10 + " km away", 166, Y + 94, 26, "#b3cfcd", 400);
       });
     }),
     scr((x) => {
       txt(x, "Smarty", 48, 190, 70);
-      box(x, 190, 250, 410, 130, 40, "#a3284f");
+      box(x, 190, 250, 410, 130, 40, "#0e8a88");
       txt(x, "Plan my Saturday", 224, 328, 36, "#fff", 500);
-      box(x, 40, 410, 480, 300, 40, "#2b1722");
+      box(x, 40, 410, 480, 300, 40, "#0d2b30");
       wrap(
         x,
         "Morning run at seven, groceries by ten, then the afternoon is free. Shall I set reminders?",
@@ -338,51 +341,51 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
         470,
         420,
         35,
-        "#f6e9e6",
+        "#e9f6f3",
       );
-      box(x, 300, 740, 300, 110, 40, "#a3284f");
+      box(x, 300, 740, 300, 110, 40, "#0e8a88");
       txt(x, "Yes please", 334, 808, 36, "#fff", 500);
       for (let i = 0; i < 34; i++) {
         const h = 20 + Math.abs(Math.sin(i * 0.9) * Math.sin(i * 0.28 + 0.4)) * 150;
-        box(x, 50 + i * 16, 1000 - h / 2, 8, h, 4, "#ff9fb0");
+        box(x, 50 + i * 16, 1000 - h / 2, 8, h, 4, "#ffb08a");
       }
-      x.fillStyle = "#f0d5cf";
+      x.fillStyle = "#d8efe9";
       x.beginPath();
       x.arc(320, 1200, 72, 0, 7);
       x.fill();
-      box(x, 302, 1158, 36, 62, 18, "#2a0f1b");
-      x.strokeStyle = "#2a0f1b";
+      box(x, 302, 1158, 36, 62, 18, "#052024");
+      x.strokeStyle = "#052024";
       x.lineWidth = 7;
       x.beginPath();
       x.arc(320, 1200, 32, 0, Math.PI);
       x.stroke();
     }),
     scr((x) => {
-      x.fillStyle = "#f3e2d6";
+      x.fillStyle = "#eef5ee";
       x.fillRect(0, 110, W, H);
-      txt(x, "Chapter one", 56, 220, 58, "#2a0f1b");
+      txt(x, "Chapter one", 56, 220, 58, "#052024");
       for (let i = 0; i < 17; i++) {
         const Y = 270 + i * 46;
-        if (i > 5 && i < 9) box(x, 48, Y - 10, i < 8 ? 544 : 330, 40, 6, "#ff9fb0");
-        box(x, 56, Y, [528, 510, 520, 360][i % 4], 14, 7, "#8d6a70");
+        if (i > 5 && i < 9) box(x, 48, Y - 10, i < 8 ? 544 : 330, 40, 6, "#ffb08a");
+        box(x, 56, Y, [528, 510, 520, 360][i % 4], 14, 7, "#7a9c9b");
       }
-      box(x, 330, 650, 270, 130, 22, "#a3284f");
+      box(x, 330, 650, 270, 130, 22, "#0e8a88");
       txt(x, "Note saved", 360, 705, 32, "#fff", 650);
-      txt(x, "Page 12", 360, 748, 26, "#ffd9df", 400);
-      box(x, 0, 1090, W, 250, 40, "#2b1722");
-      ["#ff9fb0", "#a3284f", "#f0d5cf", "#7c1f3d", "#c9566f"].forEach((c, i) =>
+      txt(x, "Page 12", 360, 748, 26, "#cdeeea", 400);
+      box(x, 0, 1090, W, 250, 40, "#0d2b30");
+      ["#ffb08a", "#0e8a88", "#d8efe9", "#0b646a", "#e8784f"].forEach((c, i) =>
         box(x, 40 + i * 114, 1130, 100, 150, 10, c),
       );
     }),
     scr((x) => {
       txt(x, "Pick one", 48, 190, 70);
       [
-        ["#a3284f", "#ffc9c4"],
-        ["#f0d5cf", "#7c1f3d"],
-        ["#ff9fb0", "#3b1526"],
+        ["#0e8a88", "#ffc7a8"],
+        ["#d8efe9", "#0b646a"],
+        ["#ffb08a", "#08363b"],
       ].forEach(([a, b], i) => {
         const Y = 240 + i * 300;
-        box(x, 40, Y, 560, 280, 40, "#2b1722");
+        box(x, 40, Y, 560, 280, 40, "#0d2b30");
         person(x, 190, Y + 140, 112, a, b);
         if (i === 1) {
           x.strokeStyle = b;
@@ -404,10 +407,10 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
           x.lineTo(240, Y + 84);
           x.fill();
         }
-        txt(x, ["Portrait", "Studio", "Royal"][i], 340, Y + 155, 42, "#f6e9e6", 650);
+        txt(x, ["Portrait", "Studio", "Royal"][i], 340, Y + 155, 42, "#e9f6f3", 650);
       });
-      box(x, 40, 1170, 560, 110, 55, "#ff9fb0");
-      txt(x, "Print", 320, 1240, 40, "#2a0f1b", 700, "center");
+      box(x, 40, 1170, 560, 110, 55, "#ffb08a");
+      txt(x, "Print", 320, 1240, 40, "#052024", 700, "center");
     }),
   ];
 
@@ -420,16 +423,16 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
       return g;
     }),
     rest = [0.15, 0.07, 0.0, -0.05, -0.1];
-  const black = mat("#120c10", 0.18, 0.1, { envMapIntensity: 1 }),
-    steel = mat("#8f7f84", 0.32, 1, { envMapIntensity: 0.9 }),
-    dark = mat("#2a1a22", 0.5, 0.5),
-    bone = mat("#f0d5cf", 0.6),
-    wine = mat("#a3284f", 0.5),
-    deep = mat("#5b2038", 0.55);
+  const black = mat("#080f11", 0.18, 0.1, { envMapIntensity: 1 }),
+    steel = mat("#84979a", 0.32, 1, { envMapIntensity: 0.9 }),
+    dark = mat("#12272b", 0.5, 0.5),
+    bone = mat("#d8efe9", 0.6),
+    wine = mat("#0e8a88", 0.5),
+    deep = mat("#0c4a52", 0.55);
   // 1 glass
   mesh(slab(2.2, 4.6, 0.3, 0.07), black, L[0]);
   const scrM = new T.MeshStandardMaterial({
-    color: 0x080507,
+    color: C("#051214"),
     roughness: 0.12,
     envMap: env,
     envMapIntensity: 0.7,
@@ -450,7 +453,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     x: number,
     y: number,
     z: number,
-    c = "#2a0f1b",
+    c = "#052024",
     size = 64,
   ) => {
     const t = paint(512, Math.round((512 * h) / w), (k, a, b) => {
@@ -492,14 +495,14 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     ] as [string, number, number, number, number, T.Material, number, number][]
   ).forEach(([s, w, h, x, y, m, d, z]) => {
     box3(w, h, 0.1, 0.07, m, L[1], x, y, 0.045);
-    label(s, w, h, L[1], x, y, 0.084, d ? "#2a0f1b" : "#fbeeea", z);
+    label(s, w, h, L[1], x, y, 0.084, d ? "#052024" : "#effaf7", z);
   });
   // 3 services: board, traces, chips
   const pin = new T.BoxGeometry(0.05, 0.035, 0.03);
   const pcb = paint(512, 1132, (x, w, h) => {
-    x.fillStyle = "#3d1024";
+    x.fillStyle = "#07393d";
     x.fillRect(0, 0, w, h);
-    x.strokeStyle = "#c98a78";
+    x.strokeStyle = "#e0a27e";
     x.lineWidth = 3;
     let s = 7;
     const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -514,7 +517,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
       x.lineTo((X += a), (Y += Math.abs(a)));
       x.lineTo(X, (Y += b * 0.5));
       x.stroke();
-      x.fillStyle = "#e0a591";
+      x.fillStyle = "#ffc29c";
       x.beginPath();
       x.arc(X, Y, 6, 0, 7);
       x.fill();
@@ -539,7 +542,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     ] as [string, number, number, number, number, number][]
   ).forEach(([s, w, h, x, y, z]) => {
     box3(w, h, 0.03, 0.1, black, L[2], x, y, 0.07);
-    label(s, w, h, L[2], x, y, 0.122, "#f0d5cf", z);
+    label(s, w, h, L[2], x, y, 0.122, "#d8efe9", z);
     for (let i = 0, n = Math.floor(h / 0.09); i < n; i++)
       for (const q of [-1, 1])
         mesh(pin, steel, L[2], x + q * (w / 2 + 0.025), y - h / 2 + 0.06 + (i * (h - 0.12)) / (n - 1), 0.035);
@@ -554,7 +557,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     ] as [string, number, number, number][]
   ).forEach(([s, w, h, y], i) => {
     box3(w, h, 0.12, 0.13, [wine, bone, deep][i], L[3], 0, y, 0.07);
-    label(s, w, h, L[3], -0.08, y, 0.139, i === 1 ? "#2a0f1b" : "#fbeeea", 74);
+    label(s, w, h, L[3], -0.08, y, 0.139, i === 1 ? "#052024" : "#effaf7", 74);
     box3(0.1, 0.5, 0.02, 0.14, steel, L[3], 0.79, y, 0.07);
   });
   // 5 delivery: chassis, back plate, cameras
@@ -569,8 +572,8 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
       curveSegments: 12,
     });
     mesh(g, steel, L[4], 0, 0, 0);
-    mesh(slab(2.2, 4.6, 0.3, 0.05), mat("#4a1a2e", 0.35, 0.3, { envMapIntensity: 0.9 }), L[4], 0, 0, -0.01);
-    label("Docker|Azure|Firebase", 1.7, 1.9, L[4], 0, -0.3, 0.03, "#f0d5cf", 104);
+    mesh(slab(2.2, 4.6, 0.3, 0.05), mat("#0b4249", 0.35, 0.3, { envMapIntensity: 0.9 }), L[4], 0, 0, -0.01);
+    label("Docker|Azure|Firebase", 1.7, 1.9, L[4], 0, -0.3, 0.03, "#d8efe9", 104);
     box3(1.05, 1.05, 0.22, 0.09, deep, L[4], 0.45, 1.6, -0.07);
     for (const [x, y] of [
       [0.22, 1.83],
@@ -584,7 +587,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
     }
     const f = mesh(new T.CircleGeometry(0.07, 24), bone, L[4], 0.68, 1.37, -0.118);
     f.rotation.y = Math.PI;
-    const nm = label("Sadiq", 1.2, 0.5, L[4], 0, -1.5, -0.038, "#f0d5cf", 170);
+    const nm = label("Sadiq", 1.2, 0.5, L[4], 0, -1.5, -0.038, "#d8efe9", 170);
     nm.rotation.y = Math.PI;
   }
   // screws and assembly axes
@@ -598,7 +601,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
       screws.push(s);
       const a = mesh(
         new T.BoxGeometry(0.012, 0.012, 1),
-        new T.MeshBasicMaterial({ color: C("#a3284f") }),
+        new T.MeshBasicMaterial({ color: C("#ff9a6b") }),
         phone,
         x,
         y,
@@ -618,7 +621,7 @@ export async function startStudio(cv: HTMLCanvasElement, signal: AbortSignal) {
   }
   const dg = new T.BufferGeometry();
   dg.setAttribute("position", new T.BufferAttribute(dp, 3));
-  const dust = new T.Points(dg, new T.PointsMaterial({ color: C("#ffc3bd").multiplyScalar(2.4), size: 0.035 }));
+  const dust = new T.Points(dg, new T.PointsMaterial({ color: C("#ffd0b0").multiplyScalar(2.4), size: 0.035 }));
   dust.frustumCulled = false;
   S.add(dust);
 
@@ -669,8 +672,7 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
     tall = false,
     w = 1,
     h = 1,
-    q = Math.min(devicePixelRatio || 1, 1.75),
-    solid = [0, 0];
+    q = Math.min(devicePixelRatio || 1, 1.75);
   const TH = 154;
   type Shot = Record<string, any>;
   type Vec3 = [number, number, number];
@@ -696,7 +698,7 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
     S.userData.nm = nm;
     const sz = Math.min((hw * 2 * far * (tall ? 0.9 : 0.8)) / nm.userData.w, (tall ? 4.9 : 6.6) / nm.userData.n);
     nm.scale.setScalar(sz);
-    nm.userData.y = 4.555 * far * (tall ? 0.84 : 0.8) - sz * 0.74;
+    nm.userData.y = 4.555 * far * (tall ? 0.8 : 0.76) - sz * 0.74;
     nm.position.set(-hw * far * (tall ? 0.9 : 0.9), nm.userData.y, z);
     const gap = 1.75,
       s = (o: Shot): Shot => ({
@@ -771,6 +773,7 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
         sz = tall ? Math.min((hw * 1.7) / hello.userData.w, 2.4) : Math.min((hw * 0.9) / hello.userData.w, 2.9),
         ry = tall ? 2.2 : 2.1,
         bk = -1.4;
+      hello.userData.y = ry;
       hello.scale.setScalar(sz);
       hello.rotation.y = a;
       hello.position.set(rx * c + bk * n, ry, -rx * n + bk * c);
@@ -780,8 +783,6 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
       return b.top + scrollY + b.height / 2;
     });
     Ys[11] = document.documentElement.scrollHeight - innerHeight / 2;
-    const b = document.getElementById("solid").getBoundingClientRect();
-    solid = [b.top + scrollY, b.bottom + scrollY];
   }
   const ease = (t) => {
     t = Math.min(1, Math.max(0, (t - 0.12) / 0.76));
@@ -797,7 +798,9 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
     v = new T.Vector3(),
     fv = new T.Vector3(),
     tv = new T.Vector3();
-  const caps = [...document.querySelectorAll<HTMLElement>("[data-k]")].slice(0, 11);
+  const caps = [...document.querySelectorAll<HTMLElement>("[data-k]")]
+    .slice(0, 11)
+    .map((e) => e.querySelector<HTMLElement>(".glass")!);
   let cur = 0,
     mx = 0,
     my = 0,
@@ -832,10 +835,15 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
       o.position.z = -s.e * 0.55;
       o.visible = s.e > 0.02;
     });
+    const fade = Math.min(1, Math.max(0, 1 - (cur - 10) * 3));
+    wall.material.opacity = fade;
+    wall.visible = fade > 0;
     const nm = S.userData.nm;
     nm.position.y = nm.userData.y + Math.min(1, cur) * 9 * (tall ? 1 : 1);
     nm.visible = cur < 0.98;
-    hello.visible = cur > 10.5;
+    const up = Math.min(1, Math.max(0, (cur - 10.72) / 0.26));
+    hello.visible = up > 0;
+    hello.position.y = hello.userData.y - (1 - up * (2 - up)) * 11;
     const a = ((s.th + ox * 7) * Math.PI) / 180,
       p = ((s.ph - oy * 5) * Math.PI) / 180;
     tv.set(...(s.t as Vec3));
@@ -860,9 +868,9 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
     if (scrM.emissiveMap !== screens[id]) scrM.emissiveMap = screens[id];
     const swap = cur > 6 && cur < 10.6 ? Math.min(1, Math.pow(Math.abs(cur - Math.floor(cur) - 0.5) * 2.6, 1.4)) : 1;
     scrM.emissiveIntensity = 0.62 * swap;
-    root.style.setProperty("--s", s.sc.toFixed(3));
     caps.forEach((e, j) => {
       e.style.opacity = Math.min(1, Math.max(0, 2.1 - Math.abs(cur - j) * 3.4)).toFixed(2);
+      e.style.visibility = +e.style.opacity > 0 ? "" : "hidden";
     });
     if (!still) {
       dust.rotation.y = t * 0.00003;
@@ -883,11 +891,6 @@ void main(){float cz=z(u),cs=coc(cz),tot=1.,r=m*.06;vec3 col=texture2D(c,u).rgb;
     raf = requestAnimationFrame(tick);
     const dt = Math.min(80, t - last);
     last = t;
-    const top = scrollY;
-    if (top > solid[0] + 2 && top + innerHeight < solid[1] - 2) {
-      cur = aim();
-      return;
-    }
     const to = aim(),
       old = cur;
     cur = still ? to : cur + (to - cur) * (1 - Math.exp(-dt / 110));

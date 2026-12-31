@@ -7,7 +7,7 @@ const links = [
 
 export default function Nav() {
   return (
-    <header className="pad">
+    <header className="glass">
       <a href="#top">Sadiq</a>
       <nav>
         {links.map((l) => (
